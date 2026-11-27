@@ -38,4 +38,4 @@ Explanation: a@b.com is repeated two times.
 
 -- Write your solution below:
 
-SELECT email from person group by having COUNT(email) > 1;
+SELECT email from person group by having COUNT(email)>1;

@@ -29,4 +29,18 @@ Constraints:
 class Solution:
     def reverse(self, x: int) -> int:
         # Write your solution below:
-        pass
+        int_max = 2**31 - 1
+        int_min = -2**31
+        rev = 0
+        sign = 1
+        if x < 0:
+            sign = -1
+            x = -x
+        while x > 0:
+            rev = rev * 10 + (x % 10)
+            if rev > int_max or x % 10 > 7:
+                return 0
+            x //= 10
+            if rev < int_min or x % 10 > 8:
+                return 0
+        return rev * sign
